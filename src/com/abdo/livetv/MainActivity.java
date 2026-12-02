@@ -219,7 +219,7 @@ public class MainActivity extends Activity {
         box.setBackground(Ui.card(this, Theme.CARD, Theme.LINE, 16));
         TextView t = Ui.tv(this, "مباريات وقنوات", 20, Theme.PUR, true);
         t.setGravity(Gravity.CENTER);
-        TextView v = Ui.tv(this, "إصدار تجريبي 1.0", 12, Theme.MUT, false);
+        TextView v = Ui.tv(this, "الإصدار " + appVersion(), 12, Theme.MUT, false);
         v.setGravity(Gravity.CENTER);
         TextView src = Ui.tv(this, "مصادر البيانات:\n• القنوات: iptv-org.github.io\n• جدول المباريات: يلا كورة (yallakora.com)\n• بديل تلقائي: ESPN", 14, Theme.TXT, false);
         src.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 12));
@@ -230,6 +230,11 @@ public class MainActivity extends Activity {
         box.addView(t); box.addView(v); box.addView(src); box.addView(brand); box.addView(contact);
         d.setContentView(box);
         d.show();
+        d.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+    }
+
+    String appVersion() {
+        try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return "1.0"; }
     }
 
     void refreshAll() {
