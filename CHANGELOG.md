@@ -1,5 +1,13 @@
 # Changelog · سجل التغييرات
 
+## 1.1
+
+- Arabic names for hundreds of club and national teams (England, Spain, Italy, Germany, France, Netherlands, Portugal, Turkey, Saudi Arabia and more). · أسماء عربية لمئات الأندية والمنتخبات.
+- Team logos for the main leagues are packed in the app, so they always show (fixes missing logos such as Sunderland). · شعارات أندية الدوريات الكبرى داخل التطبيق.
+- Arabic names for more Rotana channels. · أسماء عربية لمزيد من قنوات روتانا.
+- About window: no white corners, real version number. · نافذة "حول": بدون زوايا بيضاء ورقم الإصدار الحقيقي.
+- Screenshots added to the README. · لقطات شاشة في الشرح.
+
 ## 1.0
 
 First public release · أول إصدار علني

@@ -8,7 +8,8 @@ import java.util.*;
 /* Fallback schedule: ESPN public soccer scoreboard (English data, arabized for major teams/leagues). */
 public class Espn implements Matches.Src {
     static final Map<String, String> TEAMS = new HashMap<>();
-    static void t(String en, String ar) { TEAMS.put(en.toLowerCase(Locale.ROOT), ar); }
+    static String nk(String s) { return java.text.Normalizer.normalize(s == null ? "" : s, java.text.Normalizer.Form.NFD).replaceAll("[^A-Za-z0-9]", "").toLowerCase(Locale.ROOT); }
+    static void t(String en, String ar) { TEAMS.put(nk(en), ar); }
     static {
         t("arsenal","أرسنال"); t("chelsea","تشيلسي"); t("liverpool","ليفربول"); t("manchester city","مانشستر سيتي");
         t("manchester united","مانشستر يونايتد"); t("tottenham hotspur","توتنهام"); t("tottenham","توتنهام");
@@ -44,6 +45,112 @@ public class Espn implements Matches.Src {
         t("ghana","غانا"); t("ivory coast","ساحل العاج"); t("mali","مالي"); t("burkina faso","بوركينا فاسو"); t("south africa","جنوب أفريقيا");
         t("columbus crew","كولومبوس كرو"); t("inter miami","إنتر ميامي"); t("inter miami cf","إنتر ميامي");
     }
+    static {
+        t("Birmingham City","برمنغهام سيتي"); t("Blackburn Rovers","بلاكبيرن روفرز"); t("Bolton Wanderers","بولتون"); t("Bristol City","بريستول سيتي");
+        t("Cardiff City","كارديف سيتي"); t("Charlton Athletic","تشارلتون"); t("Derby County","ديربي كاونتي"); t("Lincoln City","لينكولن سيتي");
+        t("Middlesbrough","ميدلزبره"); t("Millwall","ميلوول"); t("Norwich City","نورويتش سيتي"); t("Portsmouth","بورتسموث");
+        t("Preston North End","بريستون"); t("Queens Park Rangers","كوينز بارك رينجرز"); t("Sheffield United","شيفيلد يونايتد"); t("Sheffield Wednesday","شيفيلد وينزداي");
+        t("Stoke City","ستوك سيتي"); t("Swansea City","سوانزي سيتي"); t("Watford","واتفورد"); t("West Bromwich Albion","وست بروميتش");
+        t("West Brom","وست بروميتش"); t("Wrexham","ريكسهام"); t("Hull City","هال سيتي"); t("Coventry City","كوفنتري سيتي");
+        t("Oxford United","أكسفورد يونايتد"); t("Leicester City","ليستر سيتي"); t("Luton Town","لوتون تاون"); t("Blackpool","بلاكبول");
+        t("Huddersfield Town","هادرسفيلد"); t("Reading","ريدينغ"); t("Plymouth Argyle","بليموث"); t("Rotherham United","روثرهام");
+        t("Barnsley","بارنسلي"); t("Bradford City","برادفورد"); t("Wigan Athletic","ويغان"); t("Stockport County","ستوكبورت");
+        t("Peterborough United","بيتربره"); t("Leyton Orient","ليتون أورينت"); t("Mansfield Town","مانسفيلد"); t("Burton Albion","بيرتون");
+        t("Bolton","بولتون"); t("Newcastle","نيوكاسل"); t("Manchester Utd","مانشستر يونايتد"); t("Man City","مانشستر سيتي");
+        t("Man United","مانشستر يونايتد"); t("Spurs","توتنهام"); t("Alavés","ألافيس"); t("Celta Vigo","سيلتا فيغو");
+        t("Deportivo","ديبورتيفو لا كورونا"); t("Elche","إلتشي"); t("Espanyol","إسبانيول"); t("Getafe","خيتافي");
+        t("Levante","ليفانتي"); t("Málaga","ملقا"); t("Osasuna","أوساسونا"); t("Racing Santander","راسينغ سانتاندير");
+        t("Rayo Vallecano","رايو فاليكانو"); t("Mallorca","ريال مايوركا"); t("Real Mallorca","ريال مايوركا"); t("Las Palmas","لاس بالماس");
+        t("Leganes","ليغانيس"); t("Leganés","ليغانيس"); t("Real Valladolid","بلد الوليد"); t("Valladolid","بلد الوليد");
+        t("Almeria","ألميريا"); t("Cadiz","قادس"); t("Granada","غرناطة"); t("Real Oviedo","ريال أوفييدو");
+        t("Oviedo","ريال أوفييدو"); t("Sporting Gijon","سبورتينغ خيخون"); t("Real Zaragoza","سرقسطة"); t("Zaragoza","سرقسطة");
+        t("Real Sociedad B","ريال سوسيداد ب"); t("Castellon","كاستيون"); t("Burgos","بورغوس"); t("Mirandes","ميراندس");
+        t("Eibar","إيبار"); t("Huesca","هويسكا"); t("Albacete","ألباسيتي"); t("Cordoba","قرطبة");
+        t("Tenerife","تينيريفي"); t("Santander","راسينغ سانتاندير"); t("AC Milan","ميلان"); t("Cagliari","كالياري");
+        t("Como","كومو"); t("Frosinone","فروزينوني"); t("Genoa","جنوى"); t("Internazionale","إنتر ميلان");
+        t("Lecce","ليتشي"); t("Monza","مونزا"); t("Parma","بارما"); t("Sassuolo","ساسولو");
+        t("Udinese","أودينيزي"); t("Venezia","فينيزيا"); t("Verona","هيلاس فيرونا"); t("Hellas Verona","هيلاس فيرونا");
+        t("Empoli","إمبولي"); t("Cremonese","كريمونيزي"); t("Pisa","بيزا"); t("Palermo","باليرمو");
+        t("Sampdoria","سامبدوريا"); t("Spezia","سبيزيا"); t("Salernitana","ساليرنيتانا"); t("Bari","باري");
+        t("Brescia","بريشيا"); t("Cesena","تشيزينا"); t("Catanzaro","كاتانزارو"); t("Modena","مودينا");
+        t("Juve Stabia","يوفي ستابيا"); t("1. FC Union Berlin","يونيون برلين"); t("Union Berlin","يونيون برلين"); t("Borussia Mönchengladbach","بوروسيا مونشنغلادباخ");
+        t("Borussia Monchengladbach","بوروسيا مونشنغلادباخ"); t("FC Augsburg","أوغسبورغ"); t("FC Cologne","كولن"); t("Koln","كولن");
+        t("1. FC Köln","كولن"); t("Hamburg SV","هامبورغ"); t("Hamburger SV","هامبورغ"); t("Mainz","ماينتس");
+        t("Mainz 05","ماينتس"); t("SC Freiburg","فرايبورغ"); t("SC Paderborn 07","بادربورن"); t("SV Elversberg","إلفرسبرغ");
+        t("Schalke 04","شالكه"); t("TSG Hoffenheim","هوفنهايم"); t("Hoffenheim","هوفنهايم"); t("VfB Stuttgart","شتوتغارت");
+        t("Werder Bremen","فيردر بريمن"); t("VfL Wolfsburg","فولفسبورغ"); t("Wolfsburg","فولفسبورغ"); t("VfL Bochum","بوخوم");
+        t("Bochum","بوخوم"); t("FC St. Pauli","سانت باولي"); t("St. Pauli","سانت باولي"); t("Holstein Kiel","هولشتاين كيل");
+        t("1. FC Heidenheim 1846","هايدنهايم"); t("Heidenheim","هايدنهايم"); t("Hertha BSC","هيرتا برلين"); t("Hannover 96","هانوفر");
+        t("Fortuna Düsseldorf","فورتونا دوسلدورف"); t("Darmstadt 98","دارمشتات"); t("Karlsruher SC","كارلسروه"); t("Hansa Rostock","هانزا روستوك");
+        t("AJ Auxerre","أوكسير"); t("Auxerre","أوكسير"); t("Angers","أنجيه"); t("Brest","بريست");
+        t("Le Havre AC","لو هافر"); t("Le Havre","لو هافر"); t("Le Mans","لومان"); t("Lens","لانس");
+        t("Lorient","لوريان"); t("Nice","نيس"); t("OGC Nice","نيس"); t("Paris FC","باريس إف سي");
+        t("Stade Rennais","رين"); t("Rennes","رين"); t("Strasbourg","ستراسبورغ"); t("Toulouse","تولوز");
+        t("Troyes","تروا"); t("Nantes","نانت"); t("Reims","ريمس"); t("Stade de Reims","ريمس");
+        t("Montpellier","مونبلييه"); t("Saint-Etienne","سانت إتيان"); t("Metz","ميتز"); t("Clermont Foot","كليرمون");
+        t("ADO Den Haag","دين هاخ"); t("AZ Alkmaar","ألكمار"); t("AZ","ألكمار"); t("Ajax Amsterdam","أياكس");
+        t("Ajax","أياكس"); t("Excelsior","إكسلسيور"); t("FC Groningen","خرونينغن"); t("FC Twente","تفينتي");
+        t("FC Utrecht","أوتريخت"); t("Feyenoord Rotterdam","فينورد"); t("Feyenoord","فينورد"); t("Fortuna Sittard","فورتونا سيتارد");
+        t("Go Ahead Eagles","غو أهيد إيغلز"); t("Heerenveen","هيرينفين"); t("NEC Nijmegen","نيميخن"); t("PEC Zwolle","زفولا");
+        t("PSV Eindhoven","آيندهوفن"); t("PSV","آيندهوفن"); t("SC Cambuur","كامبوير"); t("Sparta Rotterdam","سبارتا روتردام");
+        t("Telstar","تيلستار"); t("Willem II","فيليم الثاني"); t("Académico de Viseu","أكاديميكو فيزيو"); t("Alverca","ألفيركا");
+        t("Arouca","أروكا"); t("Benfica","بنفيكا"); t("Braga","براغا"); t("C.D. Nacional","ناسيونال");
+        t("Casa Pia","كازا بيا"); t("Estoril","إستوريل"); t("Estrela","إستريلا"); t("FC Famalicao","فاميليكاو");
+        t("FC Porto","بورتو"); t("Porto","بورتو"); t("Gil Vicente","جيل فيسنتي"); t("Maritimo","ماريتيمو");
+        t("Moreirense","موريرينسي"); t("Rio Ave","ريو آفي"); t("Santa Clara","سانتا كلارا"); t("Sporting CP","سبورتينغ لشبونة");
+        t("Sporting Lisbon","سبورتينغ لشبونة"); t("Vitória de Guimaraes","غيماريش"); t("Vitoria Guimaraes","غيماريش"); t("Alanyaspor","ألانيا سبور");
+        t("Amed SFK","آمد"); t("Besiktas","بشكتاش"); t("Caykur Rizespor","ريزه سبور"); t("Erzurum BB","أرضروم");
+        t("Eyupspor","أيوب سبور"); t("Fenerbahce","فنربخشة"); t("Galatasaray","غلطة سراي"); t("Gaziantep FK","غازي عنتاب");
+        t("Genclerbirligi","غنشلربيرليغي"); t("Goztepe","غوزتيبه"); t("Istanbul Basaksehir","باشاك شهير"); t("Basaksehir","باشاك شهير");
+        t("Kasimpasa","قاسم باشا"); t("Kocaelispor","كوجالي سبور"); t("Konyaspor","قونية سبور"); t("Samsunspor","سامسون سبور");
+        t("Trabzonspor","طرابزون سبور"); t("Çorum FK","تشوروم"); t("Antalyaspor","أنطاليا سبور"); t("Sivasspor","سيواس سبور");
+        t("Kayserispor","قيصري سبور"); t("Hatayspor","هاتاي سبور"); t("Adana Demirspor","أضنة دميرسبور"); t("Bodrum FK","بودروم");
+        t("Abha","أبها"); t("Al Ahli","الأهلي السعودي"); t("Al Ahli Saudi","الأهلي السعودي"); t("Al Diriyah","الدرعية");
+        t("Al Ettifaq","الاتفاق"); t("Al Faisaly","الفيصلي"); t("Al Fateh","الفتح"); t("Al Fayha","الفيحاء");
+        t("Al Hazem","الحزم"); t("Al Hilal","الهلال"); t("Al Ittihad","الاتحاد"); t("Al Khaleej","الخليج");
+        t("Al Kholood","الخلود"); t("Al Nassr","النصر"); t("Al Qadsiah","القادسية"); t("Al Riyadh","الرياض");
+        t("Al Shabab","الشباب"); t("Al Taawoun","التعاون"); t("Neom SC","نيوم"); t("Damac","ضمك");
+        t("Al Wehda","الوحدة"); t("Al Raed","الرائد"); t("Al Okhdood","الأخدود"); t("Al Orobah","العروبة");
+        t("Al Tai","الطائي"); t("Aberdeen","أبردين"); t("Celtic","سلتيك"); t("Dundee","دندي");
+        t("Dundee United","دندي يونايتد"); t("Falkirk","فالكيرك"); t("Heart of Midlothian","هارتس"); t("Hibernian","هيبرنيان");
+        t("Kilmarnock","كيلمارنوك"); t("Motherwell","موثرويل"); t("Rangers","رينجرز"); t("St Johnstone","سانت جونستون");
+        t("St Mirren","سانت ميرين"); t("Anderlecht","أندرلخت"); t("Antwerp","أنتويرب"); t("Cercle Brugge KSV","سيركل بروج");
+        t("Club Brugge","كلوب بروج"); t("KAA Gent","خنت"); t("KV Kortrijk","كورتريك"); t("KV Mechelen","ميخيلن");
+        t("KVC Westerlo","فيستيرلو"); t("Lommel SK","لوميل"); t("OH Leuven","لوفين"); t("Racing Genk","جنك");
+        t("Royal Charleroi SC","شارلوروا"); t("Sint-Truidense","سانت تروند"); t("Standard Liege","ستاندار لييج"); t("Union St.-Gilloise","يونيون سان جيلواز");
+        t("Zulte-Waregem","زولته فاريغم"); t("AEK Athens","إيه إي كيه أثينا"); t("Bodo/Glimt","بودو غليمت"); t("LASK Linz","لاسك لينز");
+        t("Sabah FK","صباح"); t("Shakhtar Donetsk","شاختار دونيتسك"); t("Slavia Prague","سلافيا براغ"); t("Slovan Bratislava","سلوفان براتيسلافا");
+        t("Viking FK","فايكينغ"); t("Olympiacos","أولمبياكوس"); t("Panathinaikos","باناثينايكوس"); t("PAOK","باوك");
+        t("Red Star Belgrade","النجم الأحمر"); t("Dinamo Zagreb","دينامو زغرب"); t("Young Boys","يونغ بويز"); t("Salzburg","سالزبورغ");
+        t("Red Bull Salzburg","ريد بول سالزبورغ"); t("Copenhagen","كوبنهاغن"); t("FC Copenhagen","كوبنهاغن"); t("Ferencvaros","فيرنتسفاروش");
+        t("Maccabi Tel Aviv","مكابي تل أبيب"); t("Sparta Prague","سبارتا براغ"); t("Rapid Vienna","رابيد فيينا"); t("Lyon","ليون");
+        t("Columbus Crew","كولومبوس كرو"); t("LA Galaxy","لوس أنجلوس غالاكسي"); t("Los Angeles FC","لوس أنجلوس إف سي"); t("LAFC","لوس أنجلوس إف سي");
+        t("New York City FC","نيويورك سيتي"); t("New York Red Bulls","نيويورك ريد بولز"); t("Seattle Sounders FC","سياتل ساوندرز"); t("Atlanta United FC","أتلانتا يونايتد");
+        t("Toronto FC","تورونتو"); t("Inter Miami CF","إنتر ميامي"); t("Flamengo","فلامنغو"); t("Palmeiras","بالميراس");
+        t("Santos","سانتوس"); t("Corinthians","كورينثيانز"); t("Sao Paulo","ساو باولو"); t("Fluminense","فلومينينسي");
+        t("Botafogo","بوتافوغو"); t("Gremio","غريميو"); t("Internacional","إنترناسيونال"); t("Atletico Mineiro","أتلتيكو مينيرو");
+        t("Cruzeiro","كروزيرو"); t("Vasco da Gama","فاسكو دا غاما"); t("Boca Juniors","بوكا جونيورز"); t("River Plate","ريفر بليت");
+        t("Racing Club","راسينغ كلوب"); t("Independiente","إندبندينتي"); t("San Lorenzo","سان لورينزو"); t("Estudiantes","إستوديانتس");
+        t("Penarol","بينارول"); t("Nacional","ناسيونال"); t("Colombia","كولومبيا"); t("Mexico","المكسيك");
+        t("United States","الولايات المتحدة"); t("USA","الولايات المتحدة"); t("Canada","كندا"); t("Japan","اليابان");
+        t("South Korea","كوريا الجنوبية"); t("Korea Republic","كوريا الجنوبية"); t("Australia","أستراليا"); t("Iran","إيران");
+        t("Chile","تشيلي"); t("Peru","بيرو"); t("Ecuador","الإكوادور"); t("Paraguay","باراغواي");
+        t("Venezuela","فنزويلا"); t("Bolivia","بوليفيا"); t("Poland","بولندا"); t("Switzerland","سويسرا");
+        t("Denmark","الدنمارك"); t("Sweden","السويد"); t("Norway","النرويج"); t("Austria","النمسا");
+        t("Turkey","تركيا"); t("Türkiye","تركيا"); t("Ukraine","أوكرانيا"); t("Serbia","صربيا");
+        t("Scotland","اسكتلندا"); t("Wales","ويلز"); t("Ireland","أيرلندا"); t("Greece","اليونان");
+        t("Czechia","التشيك"); t("Czech Republic","التشيك"); t("Hungary","المجر"); t("Romania","رومانيا");
+        t("Slovakia","سلوفاكيا"); t("Slovenia","سلوفينيا"); t("Albania","ألبانيا"); t("Israel","إسرائيل");
+        t("Libya","ليبيا"); t("Sudan","السودان"); t("Syria","سوريا"); t("Lebanon","لبنان");
+        t("Palestine","فلسطين"); t("Oman","عُمان"); t("Bahrain","البحرين"); t("Yemen","اليمن");
+        t("Uzbekistan","أوزبكستان"); t("DR Congo","الكونغو الديمقراطية"); t("Congo DR","الكونغو الديمقراطية"); t("Guinea","غينيا");
+        t("Gabon","الغابون"); t("Zambia","زامبيا"); t("Angola","أنغولا"); t("Kenya","كينيا");
+        t("Uganda","أوغندا"); t("Tanzania","تنزانيا"); t("Zimbabwe","زيمبابوي"); t("Cape Verde","الرأس الأخضر");
+        t("Benin","بنين"); t("Togo","توغو"); t("Mozambique","موزمبيق"); t("New Zealand","نيوزيلندا");
+        t("Costa Rica","كوستاريكا"); t("Panama","بنما"); t("Jamaica","جامايكا"); t("Honduras","هندوراس");
+        t("China","الصين"); t("India","الهند"); t("Thailand","تايلاند"); t("Indonesia","إندونيسيا");
+        t("Vietnam","فيتنام");
+    }
     static final String[][] LEAGUES = {
         {"premier league","الدوري الإنجليزي"},{"fa cup","كأس الاتحاد الإنجليزي"},{"league cup","كأس الرابطة الإنجليزية"},
         {"laliga","الدوري الإسباني"},{"la liga","الدوري الإسباني"},{"copa del rey","كأس ملك إسبانيا"},
@@ -59,7 +166,7 @@ public class Espn implements Matches.Src {
 
     static String team(String en) {
         if (en == null) return "";
-        String v = TEAMS.get(en.toLowerCase(Locale.ROOT));
+        String v = TEAMS.get(nk(en));
         return v != null ? v : en;
     }
 

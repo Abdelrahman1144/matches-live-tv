@@ -60,7 +60,8 @@ public class Arab {
             "lbc","ال بي سي","lbc international","ال بي سي الدولية","al saudiya","السعودية","sbc","اس بي سي","saudi thaqafiya tv","الثقافية السعودية",
             "al arabiya business","العربية الاقتصادية","watan tv","وطن","al ghad tv","الغد","koogi tv","كوجي","mekameleen tv","مكملين",
             "bahrain sports 1","البحرين الرياضية 1","bahrain sports 2","البحرين الرياضية 2","oman sports tv","عمان الرياضية","sharjah sports","الشارقة الرياضية",
-            "on sports hd","اون سبورت اتش دي","on sports","اون سبورت","sada tv","صدى","hya tv","حياة"};
+            "on sports hd","اون سبورت اتش دي","on sports","اون سبورت","sada tv","صدى","hya tv","حياة",
+            "rotana tarab jordan city view","روتانا طرب الأردن سيتي فيو","rotana tarab jordan","روتانا طرب الأردن","rotana tarab fm","روتانا طرب اف ام","rotana fm jordan","روتانا اف ام الأردن","rotana fm kuwait","روتانا اف ام الكويت","rotana fm lebanon","روتانا اف ام لبنان","rotana fm egypt","روتانا اف ام مصر","rotana fm uae","روتانا اف ام الإمارات"};
         for (int i = 0; i < q.length; i += 2) a(q[i], q[i + 1]);
     }
 

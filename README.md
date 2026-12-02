@@ -6,9 +6,17 @@
 
 ![Android](https://img.shields.io/badge/Android-6.0%2B-7C3AED?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-7C3AED?style=flat-square)
-![Version](https://img.shields.io/badge/version-1.0-7C3AED?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.1-7C3AED?style=flat-square)
 
 **[⬇ Download the APK · حمّل التطبيق](https://github.com/Abdelrahman1144/matches-live-tv/releases/latest)**
+
+</div>
+
+<div align="center">
+
+<img src="docs/screenshots/1-channels.jpg" width="190"> <img src="docs/screenshots/2-matches.jpg" width="190"> <img src="docs/screenshots/3-match-overview.jpg" width="190">
+
+<img src="docs/screenshots/4-lineups.jpg" width="190"> <img src="docs/screenshots/5-stats.jpg" width="190"> <img src="docs/screenshots/6-network-grid.jpg" width="190">
 
 </div>
 
